@@ -93,7 +93,7 @@ The Practice tab has these exercises besides the lessons:
 
 The Chords tab lists every chord of the layout you're using. Press any key on the Twiddler there and it shows you the chord for it.
 
-Settings changes how the keypad is drawn: from the front or the back, mirrored if you wear the Twiddler on your left hand, and with the next chord shown always, after a pause, after a miss or never. The Settings button on the run screen pauses the run, so you can change these without losing your place.
+Settings changes how the keypad is drawn: from the front or the back, mirrored if you wear the Twiddler on your left hand, and with the next chord shown always, after a pause, after a miss or never. Keypad while typing draws the keypad without its letters, or hides it, in every exercise except Chord reading. The Settings button on the run screen pauses the run, so you can change these without losing your place.
 
 Stats shows this session, each past session and all time, with speed by day and the accuracy and timing of each character.
 

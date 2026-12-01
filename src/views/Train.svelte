@@ -478,15 +478,18 @@
             <p class="sub">The clock starts with your first key.</p>
           {/if}
         </div>
-        <Keypad
-          {km}
-          chord={showHint ? (plan.kind === 'multi' && multiEntry ? multiEntry.chord : nextChord) : null}
-          multi={multiEntry && plan.kind !== 'multi' ? multiEntry.chord : null}
-          view={settings.view}
-          hand={settings.hand}
-          notation={settings.notation}
-          showLabels={plan.mode !== 'quiz'}
-        />
+        <!-- A quiz asks about the chord on the picture, so it always shows one. -->
+        {#if plan.mode === 'quiz' || settings.pad !== 'hidden'}
+          <Keypad
+            {km}
+            chord={showHint ? (plan.kind === 'multi' && multiEntry ? multiEntry.chord : nextChord) : null}
+            multi={multiEntry && plan.kind !== 'multi' ? multiEntry.chord : null}
+            view={settings.view}
+            hand={settings.hand}
+            notation={settings.notation}
+            showLabels={plan.mode !== 'quiz' && settings.pad === 'labels'}
+          />
+        {/if}
       </section>
     {/if}
   {/if}

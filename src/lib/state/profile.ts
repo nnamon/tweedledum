@@ -8,6 +8,7 @@ export type Theme = 'system' | 'light' | 'dark';
 export type View = 'front' | 'back';
 export type Hand = 'right' | 'left';
 export type HintMode = 'always' | 'mistake' | 'delay' | 'never';
+export type PadMode = 'labels' | 'blank' | 'hidden';
 
 export interface Settings {
   theme: Theme;
@@ -17,6 +18,8 @@ export interface Settings {
   hand: Hand;
   /** How chords are written: classic (LROO, N+ROOO) or Twiddler 4 (F1L F2R, T1 F1R). */
   notation: 'classic' | 't4';
+  /** The keypad picture while you type: with what each button types, the buttons alone, or none. */
+  pad: PadMode;
   hints: HintMode;
   /** For hints 'delay': how long to wait on one character before showing its chord. */
   hintDelayMs: number;
@@ -41,6 +44,7 @@ export const DEFAULT_SETTINGS: Settings = {
   view: 'front',
   hand: 'right',
   notation: 'classic',
+  pad: 'labels',
   hints: 'always',
   hintDelayMs: 1500,
   showMulti: false,
@@ -226,6 +230,7 @@ function num(x: unknown, fallback: number): number {
 function settingsOf(raw: unknown): Settings {
   const s = { ...DEFAULT_SETTINGS, ...(isObj(raw) ? raw : {}) } as Settings;
   if (s.hand !== 'left' && s.hand !== 'right') s.hand = DEFAULT_SETTINGS.hand;
+  if (!['labels', 'blank', 'hidden'].includes(s.pad)) s.pad = DEFAULT_SETTINGS.pad;
   return s;
 }
 

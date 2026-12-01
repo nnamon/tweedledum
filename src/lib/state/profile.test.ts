@@ -65,6 +65,16 @@ describe('transfer', () => {
     expect(await importText(exportFile(p))).toEqual(p);
   });
 
+  it('loads a profile saved before the keypad setting with the keypad shown', async () => {
+    const old = JSON.parse(exportFile(emptyProfile(5)));
+    delete old.settings.pad;
+    expect((await importText(JSON.stringify(old))).settings.pad).toBe('labels');
+    old.settings.pad = 'sideways';
+    expect((await importText(JSON.stringify(old))).settings.pad).toBe('labels');
+    old.settings.pad = 'hidden';
+    expect((await importText(JSON.stringify(old))).settings.pad).toBe('hidden');
+  });
+
   it('says what is wrong with a bad code', async () => {
     await expect(importText('hello')).rejects.toBeInstanceOf(ImportError);
     await expect(importText('TWD1.abc')).rejects.toThrow(/damaged/);

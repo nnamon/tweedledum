@@ -1,5 +1,9 @@
 # Version history
 
+## 0.3.13
+
+- Settings has Keypad while typing: With letters, Buttons only or Hidden. Buttons only lights the chord on blank buttons, so you find it by position. Hidden takes the keypad off every exercise but Chord reading; with hints set to Never, you type from memory. Learn chords and the Chords page still show it.
+
 ## 0.3.12
 
 - SmallHands word chords come in pairs. The index, middle and ring fingers stay in the L and M columns and make the shape; the little finger on 4M types the first word and on 4R the second: for/from on 1M 2L 3L, this/that on 1M 2L 3M, with/will on 1L 2M 3L, you/your on 1L 2M 3M, is/are on 1L 2L 3M, on/not on 1M 2M 3L, have/about on 1L 2L 3L.

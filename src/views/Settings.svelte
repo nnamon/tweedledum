@@ -168,8 +168,9 @@
       <Segmented label="Hand" bind:value={s.hand} options={[{ value: 'right', label: 'Right hand' }, { value: 'left', label: 'Left hand' }]} />
       <Segmented label="Keypad view" bind:value={s.view} options={[{ value: 'front', label: 'Front, facing you' }, { value: 'back', label: 'Back, as you hold it' }]} />
       <Segmented label="Chord notation" bind:value={s.notation} options={[{ value: 'classic', label: 'Classic: N+LROO' }, { value: 't4', label: 'Twiddler 4: T1 F1L F2R' }]} />
+      <Segmented label="Keypad while typing" bind:value={s.pad} options={[{ value: 'labels', label: 'With letters' }, { value: 'blank', label: 'Buttons only' }, { value: 'hidden', label: 'Hidden' }]} />
     </div>
-    <p class="section-foot">L, M and R are named as you look at the front of the keypad, as Tek Gear's documents do, and row 1 is under your index finger. Left hand mirrors the picture but doesn't change the chords. NUM, ALT, CTRL and SHIFT are T1 to T4 on the Twiddler 4.</p>
+    <p class="section-foot">L, M and R are named as you look at the front of the keypad, as Tek Gear's documents do, and row 1 is under your index finger. Left hand mirrors the picture but doesn't change the chords. NUM, ALT, CTRL and SHIFT are T1 to T4 on the Twiddler 4. Keypad while typing doesn't change Chord reading, Learn chords or the Chords page, which always show the keypad.</p>
   </section>
 
   <section class="section">

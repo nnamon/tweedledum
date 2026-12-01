@@ -273,6 +273,34 @@ test('Settings opens in the middle of a lesson and the lesson carries on', async
   await expect(page.locator('.stats')).toContainText('Hits6');
 });
 
+test('the keypad while typing can lose its letters or go away', async ({ page }) => {
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('.pad g.key text.alone')).toHaveCount(12);
+  await expect(page.locator('.pad g.key.on')).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('radiogroup', { name: 'Keypad while typing' }).getByText('Buttons only').click();
+  await page.getByRole('button', { name: 'Lesson 1' }).click();
+  await expect(page.locator('.pad g.key')).toHaveCount(12);
+  await expect(page.locator('.pad g.key text')).toHaveCount(0);
+  await expect(page.locator('.pad g.key.on')).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('radiogroup', { name: 'Keypad while typing' }).getByText('Hidden').click();
+  await page.getByRole('button', { name: 'Lesson 1' }).click();
+  await expect(page.locator('.pad')).toHaveCount(0);
+  await typeText(page, 'aa');
+  await expect(page.locator('.stats')).toContainText('Hits2');
+
+  await page.goto('./#/setup/quiz');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('.pad g.key')).toHaveCount(12);
+
+  await page.goto('./#/settings');
+  await page.reload();
+  await expect(page.getByRole('radiogroup', { name: 'Keypad while typing' }).getByRole('radio', { name: 'Hidden' })).toBeChecked();
+});
+
 test('Settings shows the version', async ({ page }) => {
   await page.goto('./#/settings');
   await expect(page.getByText(/^Tweedledum \d+\.\d+\.\d+$/)).toBeVisible();
